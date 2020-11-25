@@ -1,5 +1,8 @@
 
-https://github.com/kubernetes/kubernetes/blob/release-1.11/pkg/kubelet/apis/kubeletconfig/types.go
+## Reference
+- [kubeletconfig resource](https://github.com/kubernetes/kubernetes/blob/release-1.11/pkg/kubelet/apis/kubeletconfig/types.go)
+- [CIS Benchmark for OpenShift - 4.2.13](https://workbench.cisecurity.org/sections/514741/recommendations/839648)
+- [kubeletconfig example for TLS Cipher Suites](https://www.ibm.com/support/knowledgecenter/SSBS6K_3.1.2/user_management/tls_after.html)
 
 ## Example
 ```yaml
