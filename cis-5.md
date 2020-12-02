@@ -61,6 +61,20 @@ For each SCC, check whether Allow Host PID is true:
 for i in `oc get scc --template '{﻿{range .items}}{﻿{.metadata.name}}{﻿{"\n"}}{﻿{end}}'`; do echo "$i"; oc describe scc $i | grep "Allow Host PID"; done
 ```
 
+### 5.2.2 Minimize the admission of containers wishing to share the host process ID namespace
+Pods defined with Allow Host PID: true will not be permitted unless they are run under a specific SCC.
+
+```
+Get the set of SCCs with the following command:
+
+oc get scc
+For each SCC, check whether Allow Host PID is true:
+
+for i in `oc get scc --template '{﻿{range .items}}{﻿{.metadata.name}}{﻿{"\n"}}{﻿{end}}'`; do echo "$i"; oc describe scc $i | grep "Allow Host PID"; done
+```
+
+
+
 ### 5.3.1 Ensure that the CNI in use supports Network Policies
 Ensure that the version of OpenShift is 4.5 or later by the following command.
 ```
