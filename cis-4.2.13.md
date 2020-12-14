@@ -54,3 +54,5 @@ Issue: how to express this two-level json parse in `yamlpath` of template `yamlf
 ```
 oc get kubeapiservers.operator.openshift.io cluster -o json |jq .spec.tlsSecurityProfile
 ```
+
+## Change roles/clusterroles for Compliance Operator
