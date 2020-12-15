@@ -1,4 +1,6 @@
 
+[Building ComplianceAsCode — ComplianceAsCode/content documentation](https://complianceascode.readthedocs.io/en/latest/manual/developer/02_building_complianceascode.html)
+
 1. login OCP
 2. `./utils/build_ds_container.sh -c`
 3. login OCP registry: `docker login -u user -p $(oc whoami -t) default-route-openshift-image-registry.apps-crc.testing`
