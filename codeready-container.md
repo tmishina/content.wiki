@@ -1,0 +1,5 @@
+
+
+
+### setup internal registry
+- https://access.redhat.com/documentation/en-us/red_hat_codeready_containers/1.20/html/getting_started_guide/using-codeready-containers_gsg
