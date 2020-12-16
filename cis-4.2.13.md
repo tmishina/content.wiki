@@ -4,12 +4,17 @@
 implement rule described in [the CIS Benchmark for OpenShift 4.2.13](https://workbench.cisecurity.org/sections/514741/recommendations/839648).
 
 ### ingresscontroller
+- [Understanding the Ingress Operator \| Networking \| OpenShift Container Platform 4\.5](https://docs.openshift.com/container-platform/4.5/networking/ingress-operator.html#nw-ingress-operator-logs_configuring-ingress)
+- https://docs.openshift.com/container-platform/4.5/networking/ingress-operator.html#nw-ingress-controller-tls-profiles_configuring-ingress
+
+
 #### raw command
 ```
 oc get --namespace=openshift-ingress-operator ingresscontroller default -o json | jq .status.tlsProfile.ciphers
 ```
 
 the issue has been solved (to be updated).
+
 ### kubeapiserver
 (TBD - similar approach can be used)
 ```
@@ -17,8 +22,9 @@ oc get kubeapiservers.operator.openshift.io cluster -o json |jq .spec.observedCo
 ```
 
 #### remediation
-
-
+- [unsupportedConfigOverrides in OpenShift Container Platform 4 \- Red Hat Customer Portal](https://access.redhat.com/solutions/5170671)
+- [Configure the kube\-apiserver arguments in OpenShift 4 \- Red Hat Customer Portal](https://access.redhat.com/solutions/4728621)
+- [KubeAPIServer \[operator\.openshift\.io/v1\] \- Operator APIs \| API reference \| OpenShift Container Platform 4\.5](https://docs.openshift.com/container-platform/4.5/rest_api/operator_apis/kubeapiserver-operator-openshift-io-v1.html)
 
 ### openshiftapiserver
 (TBD - similar approach can be used)
