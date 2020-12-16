@@ -16,6 +16,10 @@ the issue has been solved (to be updated).
 oc get kubeapiservers.operator.openshift.io cluster -o json |jq .spec.observedConfig.servingInfo.cipherSuites
 ```
 
+#### remediation
+
+
+
 ### openshiftapiserver
 (TBD - similar approach can be used)
 ```
