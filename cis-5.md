@@ -89,4 +89,4 @@ curl https://${api_server}/apis/config.openshift.io/v1/image/cluster
 
 ## OVAL Functions
 
-- [OVAL Core Definition Schema Element Dictionary](https://oval.mitre.org/language/version5.10/ovaldefinition/documentation/oval-definitions-schema.html#ArithmeticEnumeration) - count elements
+- [OVAL Core Definition Schema Element Dictionary](https://oval.mitre.org/language/version5.10/ovaldefinition/documentation/oval-definitions-schema.html#CountFunctionType) - count elements
