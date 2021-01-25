@@ -1,5 +1,8 @@
 
-check kubelet.conf.
+## Information
+- [TLS configuration in OpenShift Container Platform \- Red Hat Customer Portal](https://access.redhat.com/articles/5348961)
+
+## FYI: default content of kubelet.conf
 
 ```yaml
 kind: KubeletConfiguration
