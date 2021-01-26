@@ -56,6 +56,10 @@ else
 fi
 ```
 
+## Remediation
+https://godoc.org/k8s.io/kubelet/config/v1beta1#KubeletConfiguration
+
+
 ## FYI: default content of kubelet.conf
 
 ```yaml
