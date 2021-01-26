@@ -57,8 +57,8 @@ fi
 ```
 
 ## Remediation
-https://godoc.org/k8s.io/kubelet/config/v1beta1#KubeletConfiguration
-
+- [definition of KubeletConfiguration](https://godoc.org/k8s.io/kubelet/config/v1beta1#KubeletConfiguration)
+- [how to configure TLS Cipher Suites for OpenShift 4.6](https://access.redhat.com/articles/5348961)
 
 ## FYI: default content of kubelet.conf
 
