@@ -16,47 +16,31 @@ $ oc get machineconfig | grep kubelet
 
 Each resource contains url-encoded `kubelet-conf` content.
 
-```json
-$ oc get machineconfig 01-master-kubelet -o=jsonpath='{.spec.config.storage}' | jq .
-{
-  "files": [
-    {
-      "contents": {
-        "source": "data:,"
-      },
-      "mode": 420,
-      "overwrite": true,
-      "path": "/etc/kubernetes/cloud.conf"
-    },
-    {
-      "contents": {
-        "source": "data:,kind%3A%20KubeletConfiguration%0AapiVersion%3A%20kubelet.config.k8s.io%2Fv1beta1%0Aauthentication%3A%0A%20%20x509%3A%0A%20%20%20%20clientCAFile%3A%20%2Fetc%2Fkubernetes%2Fkubelet-ca.crt%0A%20%20anonymous%3A%0A%20%20%20%20enabled%3A%20false%0AcgroupDriver%3A%20systemd%0AcgroupRoot%3A%20%2F%0AclusterDNS%3A%0A%20%20-%20172.25.0.10%0AclusterDomain%3A%20cluster.local%0AcontainerLogMaxSize%3A%2050Mi%0AmaxPods%3A%20250%0AkubeAPIQPS%3A%2050%0AkubeAPIBurst%3A%20100%0ArotateCertificates%3A%20true%0AserializeImagePulls%3A%20false%0AstaticPodPath%3A%20%2Fetc%2Fkubernetes%2Fmanifests%0AsystemCgroups%3A%20%2Fsystem.slice%0AsystemReserved%3A%0A%20%20cpu%3A%20500m%0A%20%20memory%3A%201Gi%0A%20%20ephemeral-storage%3A%201Gi%0AfeatureGates%3A%0A%20%20APIPriorityAndFairness%3A%20true%0A%20%20LegacyNodeRoleBehavior%3A%20false%0A%20%20NodeDisruptionExclusion%3A%20true%0A%20%20RotateKubeletServerCertificate%3A%20true%0A%20%20SCTPSupport%3A%20true%0A%20%20ServiceNodeExclusion%3A%20true%0A%20%20SupportPodPidsLimit%3A%20true%0AserverTLSBootstrap%3A%20true%0A"
-      },
-      "mode": 420,
-      "overwrite": true,
-      "path": "/etc/kubernetes/kubelet.conf"
-    }
-  ]
-}
-```
-
 ## Check logic
+
 ```
+SECURE_CIPHER_SUITES := ["TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384", "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384", "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256", "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"]
+
 kubeletconfig <- kubectl get kubeletconfig
 if kubeletconfig is null; then
   kubeletconfig <- /etc/kubernetes/kubelet.conf
 fi
+
 tlsCipherSuites <- kubeletconfig.tlsCipherSuites
 if tlsCipherSuites is null; then # default cipher suites contains insecure suite
   return FAIL
-elif tlsCipherSuites matches INSECURE_CIPHER_SUITES; then
-  return FAIL
 else
+  for cipherSuite in tlsCipherSuites; do
+    if cipherSuites not in SECURE_CIPHER_SUITES; then
+      return FAIL
+    fi
   return PASS
 fi
 ```
 
 ## Remediation
+apply `KubeletConfiguration` as described in the article: [TLS configuration in OpenShift Container Platform \- Red Hat Customer Portal](https://access.redhat.com/articles/5348961).
+
 - [definition of KubeletConfiguration](https://godoc.org/k8s.io/kubelet/config/v1beta1#KubeletConfiguration)
 - [how to configure TLS Cipher Suites for OpenShift 4.6](https://access.redhat.com/articles/5348961)
 
